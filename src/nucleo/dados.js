@@ -51,9 +51,12 @@ export const horasDoNivel = n => 2 + n * 1.5;
 export const HAB_MAX = 10;
 
 // Os móveis. w × d são os ladrilhos (d é a profundidade; a frente olha para +z antes do giro), alto a altura do desenho,
-// acoes o que o menu oferece, q a qualidade (multiplica o que as ações dão), assento a altura em que se senta.
+// acoes o que o menu oferece, q a qualidade (multiplica o que as ações dão), assento a altura em que se senta (o alto da
+// almofada no desenho de moveis.js, em ladrilhos: 7 cubinhos são 7 / 16).
 // As vagas: onde o porquinho fica para usar (p, no desenho sem giro, em ladrilhos a partir do canto), de que ladrilhos ele
 // chega nela (acesso), para onde olha (olha: 'frente' é +z, 'tras' é -z, 'esq' e 'dir') e como (modo: pe, senta, deita).
+// encosto, no assento: onde fica a face do encosto (ou da caixa da privada) no eixo para onde ele olha. O porquinho senta com
+// as costas nela, mais para a frente quanto mais gordinho; sem encosto, o meio dele fica em p.
 const FRENTE = (w = 1) => Array.from({ length: w }, (_, i) => ({ p: [i + 0.5, 1.22], acesso: [[i, 1]], olha: 'tras', modo: 'pe' }));
 export const CATEGORIAS = {
   cozinha: { nome: 'Cozinha', icone: '🍳' },
@@ -68,9 +71,9 @@ export const CATALOGO = {
   fogao: { nome: 'Fogão Panelinha', cat: 'cozinha', preco: 400, w: 1, d: 1, alto: 0.62, acoes: ['refeicao'], vagas: FRENTE(), sobre: 'Para preparar refeições de verdade.' },
   bancada: { nome: 'Bancada de Azulejo', cat: 'cozinha', preco: 150, w: 1, d: 1, alto: 0.62, acoes: [], vagas: [], sobre: 'Combina com a cozinha. Só enfeita, por enquanto.' },
   mesa: { nome: 'Mesa da Família', cat: 'cozinha', preco: 220, w: 2, d: 1, alto: 0.48, acoes: [], vagas: [], sobre: 'Ponha cadeiras viradas para ela e o almoço é sentado.' },
-  cadeira: { nome: 'Cadeira de Madeira', cat: 'cozinha', preco: 80, w: 1, d: 1, alto: 0.7, assento: 0.3, conforto: 25, acoes: ['sentar'], vagas: [{ p: [0.5, 0.48], acesso: [[0, 1], [-1, 0], [1, 0]], olha: 'frente', modo: 'senta' }], sobre: 'Com uma mesa na frente, o lugar do almoço.' },
+  cadeira: { nome: 'Cadeira de Madeira', cat: 'cozinha', preco: 80, w: 1, d: 1, alto: 0.7, assento: 6 / 16, conforto: 25, acoes: ['sentar'], vagas: [{ p: [0.5, 0.48], acesso: [[0, 1], [-1, 0], [1, 0]], olha: 'frente', modo: 'senta', encosto: 4 / 16 }], sobre: 'Com uma mesa na frente, o lugar do almoço.' },
 
-  privada: { nome: 'Privada Ploft', cat: 'banheiro', preco: 300, w: 1, d: 1, alto: 0.6, assento: 0.3, acoes: ['privada'], vagas: [{ p: [0.5, 0.55], acesso: [[0, 1]], olha: 'frente', modo: 'senta' }], sobre: 'Indispensável.' },
+  privada: { nome: 'Privada Ploft', cat: 'banheiro', preco: 300, w: 1, d: 1, alto: 0.6, assento: 5 / 16, acoes: ['privada'], vagas: [{ p: [0.5, 0.55], acesso: [[0, 1]], olha: 'frente', modo: 'senta', encosto: 7 / 16 }], sobre: 'Indispensável.' },
   chuveiro: { nome: 'Chuveiro Chuá', cat: 'banheiro', preco: 500, w: 1, d: 1, alto: 1.5, acoes: ['banho'], vagas: [{ p: [0.5, 0.5], acesso: [[0, 1]], olha: 'frente', modo: 'pe' }], sobre: 'Banho rápido.' },
   banheira: { nome: 'Banheira de Espuma', cat: 'banheiro', preco: 900, w: 2, d: 1, alto: 0.5, q: 1.2, acoes: ['banheira'], vagas: [{ p: [1, 0.5], acesso: [[0, 1], [1, 1]], olha: 'dir', modo: 'deita', altura: 0.18 }], sobre: 'Banho demorado, que também descansa.' },
   pia: { nome: 'Pia com Espelhinho', cat: 'banheiro', preco: 150, w: 1, d: 1, alto: 1.1, acoes: ['lavarMaos'], vagas: FRENTE(), sobre: 'Lavar as mãos depois do banheiro.' },
@@ -81,14 +84,14 @@ export const CATALOGO = {
   guardaRoupa: { nome: 'Guarda-Roupa', cat: 'quarto', preco: 300, w: 1, d: 1, alto: 1.45, acoes: ['visual'], vagas: FRENTE(), sobre: 'Mudar a cor do macacão.' },
   espelho: { nome: 'Espelho de Pé', cat: 'quarto', preco: 200, w: 1, d: 1, alto: 1.2, acoes: ['discurso'], vagas: FRENTE(), sobre: 'Ensaiar discursos treina o Carisma.' },
 
-  sofa: { nome: 'Sofá Fofinho', cat: 'sala', preco: 700, w: 2, d: 1, alto: 0.7, assento: 0.3, conforto: 55, acoes: ['sentar', 'cochilarSofa'],
-    vagas: [{ p: [0.5, 0.45], acesso: [[0, 1], [-1, 0]], olha: 'frente', modo: 'senta' }, { p: [1.5, 0.45], acesso: [[1, 1], [2, 0]], olha: 'frente', modo: 'senta' }], sobre: 'O melhor lugar para ver TV.' },
-  poltrona: { nome: 'Poltrona do Vovô', cat: 'sala', preco: 350, w: 1, d: 1, alto: 0.75, assento: 0.3, conforto: 45, acoes: ['sentar'], vagas: [{ p: [0.5, 0.45], acesso: [[0, 1]], olha: 'frente', modo: 'senta' }], sobre: 'Confortável e com cheirinho de bolo.' },
+  sofa: { nome: 'Sofá Fofinho', cat: 'sala', preco: 700, w: 2, d: 1, alto: 0.7, assento: 7 / 16, conforto: 55, acoes: ['sentar', 'cochilarSofa'],
+    vagas: [{ p: [0.5, 0.45], acesso: [[0, 1], [-1, 0]], olha: 'frente', modo: 'senta', encosto: 5 / 16 }, { p: [1.5, 0.45], acesso: [[1, 1], [2, 0]], olha: 'frente', modo: 'senta', encosto: 5 / 16 }], sobre: 'O melhor lugar para ver TV.' },
+  poltrona: { nome: 'Poltrona do Vovô', cat: 'sala', preco: 350, w: 1, d: 1, alto: 0.75, assento: 7 / 16, conforto: 45, acoes: ['sentar'], vagas: [{ p: [0.5, 0.45], acesso: [[0, 1]], olha: 'frente', modo: 'senta', encosto: 6 / 16 }], sobre: 'Confortável e com cheirinho de bolo.' },
   tv: { nome: 'TV de Tubo Joli', cat: 'sala', preco: 500, w: 1, d: 1, alto: 0.95, q: 1, acoes: ['tv'], vagas: [{ p: [0.5, 2.3], acesso: [[0, 2]], olha: 'tras', modo: 'pe' }], sobre: 'Diversão para o sofá. Assiste de pé se não houver assento virado para ela.' },
   som: { nome: 'Rádio Dançante', cat: 'sala', preco: 300, w: 1, d: 1, alto: 0.6, acoes: ['dancar'], vagas: [{ p: [0.5, 1.5], acesso: [[0, 1]], olha: 'tras', modo: 'pe' }], sobre: 'Para dançar.' },
   telefone: { nome: 'Telefone de Mesinha', cat: 'sala', preco: 100, w: 1, d: 1, alto: 0.75, acoes: ['ligar', 'pizza'], vagas: FRENTE(), sobre: 'Ligar para os amigos e pedir pizza.' },
 
-  computador: { nome: 'Computador Porquinet', cat: 'lazer', preco: 900, w: 1, d: 2, alto: 0.95, assento: 0.32, conforto: 25, acoes: ['jogarPc', 'emprego', 'estudarLogica'], vagas: [{ p: [0.5, 1.4], acesso: [[0, 2], [-1, 1], [1, 1]], olha: 'tras', modo: 'senta' }], sobre: 'Jogar, procurar emprego e estudar.' },
+  computador: { nome: 'Computador Porquinet', cat: 'lazer', preco: 900, w: 1, d: 2, alto: 0.95, assento: 7 / 16, conforto: 25, acoes: ['jogarPc', 'emprego', 'estudarLogica'], vagas: [{ p: [0.5, 1.4], acesso: [[0, 2], [-1, 1], [1, 1]], olha: 'tras', modo: 'senta', encosto: 27 / 16 }], sobre: 'Jogar, procurar emprego e estudar.' },
   xadrez: { nome: 'Mesa de Xadrez', cat: 'lazer', preco: 400, w: 1, d: 1, alto: 0.55, acoes: ['xadrez'], vagas: [{ p: [0.5, 1.2], acesso: [[0, 1]], olha: 'tras', modo: 'pe' }, { p: [0.5, -0.2], acesso: [[0, -1]], olha: 'frente', modo: 'pe' }], sobre: 'Treina a Lógica. Melhor a dois.' },
   estante: { nome: 'Estante de Livros', cat: 'lazer', preco: 250, w: 1, d: 1, alto: 1.4, acoes: ['ler', 'estudarCulinaria'], vagas: FRENTE(), sobre: 'Livros de histórias e de receitas.' },
 

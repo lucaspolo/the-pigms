@@ -80,6 +80,7 @@ As mesmas quatro conferências da Joli Farm:
 - Os modelos dos porquinhos são cópias da Joli Farm. Mudou um desenho lá, traga para cá.
 - O tempo para no Comprar, no Construir e com uma janela aberta (`quadro` em `main.js`).
 - A TV procura um assento virado para ela e com visão livre (`seVe` em `viver.js`): sem isso, o porquinho assistia sentado na privada do outro lado da parede.
+- Assento novo (ou desenho de assento mudado): o `assento` é o alto da almofada e o `encosto` a face do encosto, medidos no desenho de `moveis.js`. O teste `tests/unit/assentos.test.js` mede os dois no desenho; sem eles certos, o porquinho afunda na almofada ou senta com as costas dentro do móvel.
 - A ação que o jogador manda dura o tempo dela; a que o porquinho escolhe sozinho acaba quando a necessidade enche (`ateDe`).
 
 ## Comandos

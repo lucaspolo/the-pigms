@@ -84,11 +84,12 @@ export function pegada(tipo, x, z, rot){
   for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) r.push([x + i, z + j]);
   return r;
 }
-/** As vagas do móvel no mundo: o ponto, os ladrilhos de acesso (os que estão na área), o ângulo e o modo. */
+/** As vagas do móvel no mundo: o ponto, os ladrilhos de acesso (os que estão na área), o ângulo, o modo e o ponto do encosto. */
 export function vagasNoMundo(o){
   const M = CATALOGO[o.tipo];
   return M.vagas.map((V, i) => ({
     i, modo: V.modo, altura: V.altura, p: paraMundo(o, V.p[0], V.p[1]), ang: anguloNoMundo(o, V.olha),
+    encosto: V.encosto == null ? null : V.olha === 'esq' || V.olha === 'dir' ? paraMundo(o, V.encosto, V.p[1]) : paraMundo(o, V.p[0], V.encosto),
     acesso: V.acesso.map(([a, b]) => ladrilhoNoMundo(o, a, b)).filter(([x, z]) => naArea(x, z)),
   }));
 }

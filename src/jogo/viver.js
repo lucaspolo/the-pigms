@@ -161,7 +161,9 @@ export function criarViver(J){
     const ok = yield { ir: V.acesso };
     if (!ok){ fala(r, sorteio(['Não consigo chegar lá!', 'Tem coisa no caminho...', 'Como eu chego lá?'])); r.b.gesto = 'bravo'; yield { minutos: 3, gesto: 'bravo' }; return false; }
     r.saida = [Math.floor(r.b.pos.x), Math.floor(r.b.pos.y)];
-    yield { andar: V.p };
+    // no assento com encosto, o porquinho senta com as costas nele: o meio dele fica à frente da face, a distância das costas
+    const p = V.modo === 'senta' && V.encosto ? [V.encosto[0] + Math.sin(V.ang) * r.b.costas, V.encosto[1] + Math.cos(V.ang) * r.b.costas] : V.p;
+    yield { andar: p };
     const M = CATALOGO[o.tipo];
     if (V.modo === 'senta') r.b.sentar(M.assento ?? 0.3, V.ang);
     else if (V.modo === 'deita') r.b.deitar(V.altura ?? 0.36, V.ang);

@@ -132,7 +132,8 @@ const DESENHOS = {
     v.box(2, 5, 5, 15, 6, 14, (x, y, z) => hash(x, y, z) < 0.5 ? c3 : c); v.box(16, 5, 5, 29, 6, 14, (x, y, z) => hash(x, y, z) < 0.5 ? c3 : c);
     v.box(1, 5, 2, 30, 11, 4, (x, y, z) => y === 11 ? c3 : c);
     v.box(0, 1, 2, 1, 8, 14, c2); v.box(30, 1, 2, 31, 8, 14, c2);
-    v.box(3, 7, 5, 6, 10, 6, 0xf5d142); v.box(25, 7, 5, 28, 10, 6, ROSA);
+    // as almofadas nos cantos, junto dos braços: no meio de cada lugar senta o porquinho
+    v.box(2, 7, 5, 3, 10, 6, 0xf5d142); v.box(28, 7, 5, 29, 10, 6, ROSA);
     return v;
   },
   poltrona(){
