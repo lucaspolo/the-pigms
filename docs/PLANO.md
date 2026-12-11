@@ -153,4 +153,4 @@ O menu de ações abre em roda em volta do clique, com as ações que não dá p
 1. O nome do dinheiro: P$ (pigreais) está bom, ou prefere outro (pigoleões, porcoins)?
 2. A família da Joli entra como está (nomes e roupas fixos) ou o jogador deve poder criar porquinhos livres desde o começo? O protótipo faz os dois.
 3. Repositório próprio (lucaspolo/the-pigms, com domínio como o fazendinha.lucaspolo.dev) ou uma página no slop?
-4. Morte e tristeza ficam de fora (são pelúcias), ou quer algum castigo mais forte para necessidade zerada?
+4. ~~Morte e tristeza ficam de fora (são pelúcias), ou quer algum castigo mais forte para necessidade zerada?~~ Decidido: sem castigo forte. Necessidade zerada fica no que está na seção 3.2 (o acidente, dormir no chão, o desmaio).
