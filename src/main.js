@@ -176,7 +176,7 @@ function iniciar(S){
     J.cena.cam.alvo.set(W / 2 - 1, 0, HT / 2 - 0.5); J.cena.cam.zoom = Math.min(13, Math.max(8.5, 7.2 / (innerWidth / innerHeight))); J.cena.posicionar();
     J.modo = 'viver'; J.ui.modoMudou(); J.vel = 1; J.salvar();
   };
-  J.novoJogo = () => { localStorage.removeItem(CHAVE_SAVE); J.ui.fecharJanela(); telaInicial(); };
+  J.novoJogo = () => { try { localStorage.removeItem(CHAVE_SAVE); } catch {} J.ui.fecharJanela(); telaInicial(); };
 
   J.entrada = criarEntrada(J, $('#tela'));
   J.ui.montarComprar(); J.ui.montarConstruir();

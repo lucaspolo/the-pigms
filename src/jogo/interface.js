@@ -139,9 +139,10 @@ export function criarInterface(J){
   }
   $('#necessidades').addEventListener('click', e => {
     const a = e.target.closest('[data-aba]'); if (a){ aba = a.dataset.aba; painel(); return; }
-    if (e.target.closest('[data-demitir]')){ const P = J.S.porcos.find(p => p.id === J.escolhido); if (P && confirmar(`${P.nome} vai pedir demissão. Tem certeza?`)){ P.emprego = null; aviso(`${P.nome} pediu demissão.`); painel(); } }
+    if (e.target.closest('[data-demitir]')){ const P = J.S.porcos.find(p => p.id === J.escolhido); if (P) confirmar(`${esc(P.nome)} vai pedir demissão. Tem certeza?`, 'Pedir demissão', () => { P.emprego = null; aviso(`${P.nome} pediu demissão.`); painel(); }); }
   });
-  function confirmar(t){ return window.confirm(t); }
+  /** a pergunta de sim ou não, na janela do jogo (o confirm do navegador não abre dentro de outras páginas) */
+  function confirmar(texto, sim, f){ janela('Tem certeza?', `<p>${texto}</p>`, [{ t: sim, cls: 'perigo', f }, { t: 'Cancelar' }]); }
 
   // ---- a fila de ações ----
   function fila(){
@@ -219,7 +220,7 @@ export function criarInterface(J){
       <label><input type="checkbox" data-op="acelerar" ${o.acelerar ? 'checked' : ''}> Acelerar quando todos dormem ou trabalham</label>
       <p class="dica">Teclas: 0 a 3 e espaço (velocidade), Q e E (girar), WASD ou setas (câmera), R (girar móvel), Esc (cancelar), Delete (vender).</p>`;
     c.addEventListener('change', e => { const k = e.target.dataset.op; if (k){ o[k] = e.target.checked; J.salvar(); } });
-    janela('Menu', c, [{ t: 'Salvar agora', f: () => { J.salvar(); aviso('Jogo salvo.', 'bom'); } }, { t: 'Nova família', cls: 'perigo', f: () => { if (confirmar('Começar uma família nova? O jogo de agora será apagado.')) J.novoJogo(); } }, { t: 'Fechar' }]);
+    janela('Menu', c, [{ t: 'Salvar agora', f: () => { J.salvar(); aviso('Jogo salvo.', 'bom'); } }, { t: 'Nova família', cls: 'perigo', manter: true, f: () => confirmar('Começar uma família nova? O jogo de agora será apagado.', 'Começar de novo', () => J.novoJogo()) }, { t: 'Fechar' }]);
   }
 
   // ---- o Comprar ----
