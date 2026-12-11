@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>The Pigms</title>
+  <meta name="description" content="A vida dos porquinhos da Joli, do seu jeito: construa a casa, compre os móveis e cuide do dia a dia.">
+  <meta name="theme-color" content="#9fd8f2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 52 32 32 60 12 32Z' fill='%235cc74a' stroke='%233b2a20' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body data-modo="viver">
+  <canvas id="tela"></canvas>
+  <div id="baloes"></div>
+
+  <div id="hud" class="painel"></div>
+  <div id="modos" class="painel"></div>
+  <div id="cameraBotoes"></div>
+  <div id="fila"></div>
+  <div id="avisos"></div>
+
+  <div id="painelViver" class="painel baixo">
+    <div id="familia"></div>
+    <div id="necessidades"></div>
+  </div>
+  <div id="painelComprar" class="painel baixo" hidden></div>
+  <div id="painelConstruir" class="painel baixo" hidden></div>
+
+  <div id="roda" hidden></div>
+  <div id="fundoJanela" hidden></div>
+  <div id="janela" class="painel" hidden></div>
+  <div id="inicio" hidden></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
